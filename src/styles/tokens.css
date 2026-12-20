@@ -1,0 +1,107 @@
+/*
+  Design tokens: every color, size and shadow the app uses lives here.
+  Components only reference these variables, so the whole look (including dark mode)
+  can be changed in one place.
+*/
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0f3f8;
+  --color-border: #e2e7ef;
+  --color-border-strong: #cbd3df;
+
+  /* Text */
+  --color-text: #0f172a;
+  --color-text-muted: #5a6478;
+  --color-text-subtle: #8a93a6;
+
+  /* Brand: sky blue, with a warm "sun" accent */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #e8efff;
+  --color-on-primary: #ffffff;
+  --color-sun: #f59e0b;
+  --color-sky-from: #dbeafe;
+  --color-sky-to: #fef3c7;
+
+  /* Status */
+  --color-success: #15803d;
+  --color-success-soft: #e6f6ec;
+  --color-warning: #b45309;
+  --color-warning-soft: #fdf2df;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fdeaea;
+  --color-info: #1d4ed8;
+  --color-info-soft: #e8efff;
+
+  /* Typography */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+
+  /* Spacing (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 14px rgb(15 23 42 / 0.08);
+  --focus-ring: 0 0 0 3px rgb(37 99 235 / 0.35);
+
+  --content-width: 1080px;
+  --transition: 150ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0b1120;
+    --color-surface: #111a2e;
+    --color-surface-muted: #172238;
+    --color-border: #23304a;
+    --color-border-strong: #33425f;
+
+    --color-text: #e6ebf5;
+    --color-text-muted: #a3aec4;
+    --color-text-subtle: #75819a;
+
+    --color-primary: #4f8cff;
+    --color-primary-hover: #6b9fff;
+    --color-primary-soft: #172a52;
+    --color-on-primary: #ffffff;
+    --color-sky-from: #13254a;
+    --color-sky-to: #3a2a0d;
+
+    --color-success: #4ade80;
+    --color-success-soft: #10301f;
+    --color-warning: #fbbf24;
+    --color-warning-soft: #33260b;
+    --color-danger: #f87171;
+    --color-danger-soft: #3a1515;
+    --color-info: #7aa7ff;
+    --color-info-soft: #172a52;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 6px 18px rgb(0 0 0 / 0.45);
+    --focus-ring: 0 0 0 3px rgb(79 140 255 / 0.45);
+  }
+}

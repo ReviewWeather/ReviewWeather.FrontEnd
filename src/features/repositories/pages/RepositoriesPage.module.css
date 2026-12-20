@@ -1,0 +1,24 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* A soft "sky" gradient: the one place the weather theme shows on this page. */
+.addCard {
+  background:
+    linear-gradient(120deg, var(--color-sky-from), transparent 55%),
+    linear-gradient(300deg, var(--color-sky-to), transparent 45%),
+    var(--color-surface);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sectionTitle {
+  font-size: var(--text-lg);
+  font-weight: 650;
+}
