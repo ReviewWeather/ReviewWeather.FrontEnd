@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowLeft, ExternalLink, FolderGit2, GitPullRequest, RefreshCw } from 'lucide-react'
+import { ArrowLeft, ExternalLink, FolderGit2, RefreshCw } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { isNotFound, toErrorMessage } from '../../../api/errors'
 import { Button, ButtonLink } from '../../../components/ui/Button'
@@ -9,8 +9,9 @@ import { Notice } from '../../../components/ui/Notice'
 import { PageHeader } from '../../../components/ui/PageHeader'
 import { Skeleton } from '../../../components/ui/Skeleton'
 import { formatDateTime, formatRelativeTime } from '../../../lib/format'
+import { PullRequestList } from '../components/PullRequestList'
 import { TrackingBadge } from '../components/TrackingBadge'
-import { useRepository } from '../queries'
+import { useRepository, useSyncRepository } from '../queries'
 import type { Repository } from '../types'
 import styles from './RepositoryDetailPage.module.css'
 
@@ -70,6 +71,7 @@ export function RepositoryDetailPage() {
 function RepositoryDetail({ repository }: { repository: Repository }) {
   const { id, owner, name, isTracked, lastSyncedAt } = repository
   const gitHubUrl = `https://github.com/${owner}/${name}`
+  const sync = useSyncRepository(id)
 
   return (
     <div className={styles.page}>
@@ -107,25 +109,34 @@ function RepositoryDetail({ repository }: { repository: Repository }) {
 
       <Card
         title="Pull requests"
-        description="Synced pull requests and their reviews will be listed here."
+        description="Sync copies this repository's pull requests and reviews from GitHub."
         actions={
           <Button
             variant="secondary"
             icon={<RefreshCw size={16} aria-hidden="true" />}
-            disabled
-            title="Available once the API has a sync endpoint"
+            isLoading={sync.isPending}
+            onClick={() => sync.mutate()}
           >
-            Sync now
+            {sync.isPending ? 'Syncing…' : 'Sync now'}
           </Button>
         }
       >
-        <EmptyState icon={<GitPullRequest size={22} />} title="No pull requests yet">
-          {lastSyncedAt
-            ? 'This repository has no pull requests.'
-            : 'Pull requests appear after the first sync. Syncing is the next step on the backend.'}
-        </EmptyState>
+        {sync.isSuccess && <Notice tone="success" title="Sync finished" />}
+        {sync.isError && <SyncError error={sync.error} />}
+
+        <PullRequestList repository={repository} gitHubUrl={gitHubUrl} />
       </Card>
     </div>
+  )
+}
+
+function SyncError({ error }: { error: Error }) {
+  const { title, detail } = toErrorMessage(error)
+
+  return (
+    <Notice tone="danger" title={`Sync failed: ${title}`}>
+      {detail}
+    </Notice>
   )
 }
 

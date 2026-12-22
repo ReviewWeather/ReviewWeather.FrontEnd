@@ -9,6 +9,8 @@ export const repositoryKeys = {
   all: ['repositories'] as const,
   list: () => [...repositoryKeys.all, 'list'] as const,
   detail: (id: number) => [...repositoryKeys.all, 'detail', id] as const,
+  // Nested under detail(id), so refreshing a repository also refreshes its pull requests.
+  pullRequests: (id: number) => [...repositoryKeys.detail(id), 'pull-requests'] as const,
 }
 
 export function useRepositories() {
@@ -23,6 +25,27 @@ export function useRepository(id: number) {
     queryKey: repositoryKeys.detail(id),
     queryFn: () => repositoriesApi.getById(id),
     enabled: Number.isSafeInteger(id) && id > 0,
+  })
+}
+
+export function usePullRequests(repositoryId: number) {
+  return useQuery({
+    queryKey: repositoryKeys.pullRequests(repositoryId),
+    queryFn: () => repositoriesApi.listPullRequests(repositoryId),
+  })
+}
+
+export function useSyncRepository(id: number) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: () => repositoriesApi.sync(id),
+    // Reload after a failure too: the backend may have saved part of the data before it failed.
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: repositoryKeys.detail(id) }),
+        queryClient.invalidateQueries({ queryKey: repositoryKeys.list() }),
+      ]),
   })
 }
 

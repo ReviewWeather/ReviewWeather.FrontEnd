@@ -1,5 +1,4 @@
 import { FolderGit2 } from 'lucide-react'
-import { ApiError } from '../../../api/client'
 import { toErrorMessage } from '../../../api/errors'
 import { Button } from '../../../components/ui/Button'
 import { EmptyState } from '../../../components/ui/EmptyState'
@@ -29,16 +28,6 @@ export function RepositoryList() {
   }
 
   if (error) {
-    // The backend has no GET /api/repositories yet: say so plainly instead of showing a scary error.
-    if (error instanceof ApiError && (error.status === 404 || error.status === 405)) {
-      return (
-        <Notice tone="warning" title="The repository list isn't available on the API yet.">
-          The backend needs a <code>GET /api/repositories</code> endpoint. Adding repositories works
-          already: each one gets saved and you can open it from the confirmation above.
-        </Notice>
-      )
-    }
-
     const { title, detail } = toErrorMessage(error)
     return (
       <Notice

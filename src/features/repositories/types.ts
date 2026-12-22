@@ -11,6 +11,26 @@ export interface Repository {
   lastSyncedAt: string | null
 }
 
+/** ReviewWeather.Domain.Enums.PullRequestState (the API sends enums as text) */
+export type PullRequestState = 'Open' | 'Merged' | 'Closed'
+
+/** ReviewWeather.Application.DTOs.PullRequestDto. All dates are ISO strings. */
+export interface PullRequest {
+  id: number
+  /** The number shown on GitHub, e.g. 12 for "#12". */
+  number: number
+  title: string
+  /** GitHub login of the author. */
+  author: string
+  state: PullRequestState
+  isDraft: boolean
+  createdAt: string
+  updatedAt: string
+  readyForReviewAt: string | null
+  mergedAt: string | null
+  closedAt: string | null
+}
+
 /** ReviewWeather.Application.Requests.AddRepositoryRequest */
 export interface AddRepositoryRequest {
   owner: string
