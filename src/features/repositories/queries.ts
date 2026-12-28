@@ -11,6 +11,8 @@ export const repositoryKeys = {
   detail: (id: number) => [...repositoryKeys.all, 'detail', id] as const,
   // Nested under detail(id), so refreshing a repository also refreshes its pull requests.
   pullRequests: (id: number) => [...repositoryKeys.detail(id), 'pull-requests'] as const,
+  waitingPullRequests: (id: number) =>
+    [...repositoryKeys.detail(id), 'waiting-pull-requests'] as const,
 }
 
 export function useRepositories() {
@@ -32,6 +34,13 @@ export function usePullRequests(repositoryId: number) {
   return useQuery({
     queryKey: repositoryKeys.pullRequests(repositoryId),
     queryFn: () => repositoriesApi.listPullRequests(repositoryId),
+  })
+}
+
+export function useWaitingPullRequests(repositoryId: number) {
+  return useQuery({
+    queryKey: repositoryKeys.waitingPullRequests(repositoryId),
+    queryFn: () => repositoriesApi.listWaitingPullRequests(repositoryId),
   })
 }
 

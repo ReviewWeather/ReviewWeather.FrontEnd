@@ -9,6 +9,12 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
   ['minute', 60],
 ]
 
+const DURATION_UNITS = [
+  ['day', 60 * 60 * 24],
+  ['hour', 60 * 60],
+  ['minute', 60],
+] as const
+
 /** "3 hours ago", "yesterday", "just now". */
 export function formatRelativeTime(isoDate: string, now: Date = new Date()): string {
   const seconds = Math.round((new Date(isoDate).getTime() - now.getTime()) / 1000)
@@ -20,6 +26,21 @@ export function formatRelativeTime(isoDate: string, now: Date = new Date()): str
   }
 
   return 'just now'
+}
+
+/** How long ago something started: "3 days", "5 hours", "less than a minute". */
+export function formatDuration(isoDate: string, now: Date = new Date()): string {
+  const seconds = (now.getTime() - new Date(isoDate).getTime()) / 1000
+
+  for (const [unit, unitSeconds] of DURATION_UNITS) {
+    if (seconds >= unitSeconds) {
+      return new Intl.NumberFormat('en', { style: 'unit', unit, unitDisplay: 'long' }).format(
+        Math.floor(seconds / unitSeconds),
+      )
+    }
+  }
+
+  return 'less than a minute'
 }
 
 /** "20 Dec 2026, 21:15" in the user's locale. */

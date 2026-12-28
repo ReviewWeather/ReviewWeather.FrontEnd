@@ -1,15 +1,17 @@
+import type { ReactNode } from 'react'
 import { formatDateTime, formatRelativeTime } from '../../../lib/format'
 import type { PullRequest } from '../types'
-import { PullRequestStateBadge } from './PullRequestStateBadge'
 import styles from './PullRequestRow.module.css'
 
 interface PullRequestRowProps {
   pullRequest: PullRequest
   /** The repository's page on GitHub, used to link to the pull request. */
   gitHubUrl: string
+  /** Shown on the right side, e.g. the state or the waiting time. */
+  badge: ReactNode
 }
 
-export function PullRequestRow({ pullRequest, gitHubUrl }: PullRequestRowProps) {
+export function PullRequestRow({ pullRequest, gitHubUrl, badge }: PullRequestRowProps) {
   const { number, title, author, createdAt, mergedAt, closedAt } = pullRequest
 
   return (
@@ -40,7 +42,7 @@ export function PullRequestRow({ pullRequest, gitHubUrl }: PullRequestRowProps) 
           )}
         </p>
       </div>
-      <PullRequestStateBadge pullRequest={pullRequest} />
+      {badge}
     </div>
   )
 }
