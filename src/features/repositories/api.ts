@@ -12,6 +12,10 @@ export const repositoriesApi = {
   /** GET /api/repositories/{id}/pull-requests (newest first) */
   listPullRequests: (id: number) => api.get<PullRequest[]>(`/api/repositories/${id}/pull-requests`),
 
+  /** GET /api/repositories/{id}/waiting-pull-requests (oldest first) */
+  listWaitingPullRequests: (id: number) =>
+    api.get<PullRequest[]>(`/api/repositories/${id}/waiting-pull-requests`),
+
   /** POST /api/repositories/add → 201 Repository | 404 / 409 / 400 ProblemDetails */
   add: (request: AddRepositoryRequest) => api.post<Repository>('/api/repositories/add', request),
 

@@ -1,21 +1,26 @@
-import { GitPullRequest } from 'lucide-react'
+import type { ReactNode } from 'react'
+import type { UseQueryResult } from '@tanstack/react-query'
 import { toErrorMessage } from '../../../api/errors'
 import { Button } from '../../../components/ui/Button'
-import { EmptyState } from '../../../components/ui/EmptyState'
 import { Notice } from '../../../components/ui/Notice'
 import { Skeleton } from '../../../components/ui/Skeleton'
-import { usePullRequests } from '../queries'
-import type { Repository } from '../types'
+import type { PullRequest } from '../types'
 import { PullRequestRow } from './PullRequestRow'
 import styles from './PullRequestList.module.css'
 
 interface PullRequestListProps {
-  repository: Repository
+  /** The result of usePullRequests or useWaitingPullRequests. */
+  query: UseQueryResult<PullRequest[]>
   gitHubUrl: string
+  /** Shown when there are no pull requests. */
+  empty: ReactNode
+  /** What to show on the right side of each row. */
+  renderBadge: (pullRequest: PullRequest) => ReactNode
 }
 
-export function PullRequestList({ repository, gitHubUrl }: PullRequestListProps) {
-  const { data: pullRequests, error, isPending, refetch, isRefetching } = usePullRequests(repository.id)
+/** A list of pull requests with its loading, error and empty states. */
+export function PullRequestList({ query, gitHubUrl, empty, renderBadge }: PullRequestListProps) {
+  const { data: pullRequests, error, isPending, refetch, isRefetching } = query
 
   if (isPending) {
     return (
@@ -32,6 +37,7 @@ export function PullRequestList({ repository, gitHubUrl }: PullRequestListProps)
 
   if (error) {
     const { title, detail } = toErrorMessage(error)
+
     return (
       <Notice
         tone="danger"
@@ -48,22 +54,18 @@ export function PullRequestList({ repository, gitHubUrl }: PullRequestListProps)
   }
 
   if (pullRequests.length === 0) {
-    return repository.lastSyncedAt ? (
-      <EmptyState icon={<GitPullRequest size={22} />} title="No pull requests">
-        The last sync found no pull requests in this repository.
-      </EmptyState>
-    ) : (
-      <EmptyState icon={<GitPullRequest size={22} />} title="Not synced yet">
-        Run the first sync to collect this repository&apos;s pull requests and reviews.
-      </EmptyState>
-    )
+    return empty
   }
 
   return (
     <ul className={styles.list}>
       {pullRequests.map((pullRequest) => (
         <li key={pullRequest.id} className={styles.item}>
-          <PullRequestRow pullRequest={pullRequest} gitHubUrl={gitHubUrl} />
+          <PullRequestRow
+            pullRequest={pullRequest}
+            gitHubUrl={gitHubUrl}
+            badge={renderBadge(pullRequest)}
+          />
         </li>
       ))}
     </ul>
