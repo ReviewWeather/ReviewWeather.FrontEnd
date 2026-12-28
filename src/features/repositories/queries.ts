@@ -58,6 +58,15 @@ export function useSyncRepository(id: number) {
   })
 }
 
+export function useSyncAllRepositories() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: repositoriesApi.syncAll,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: repositoryKeys.all }),
+  })
+}
+
 export function useAddRepository() {
   const queryClient = useQueryClient()
 
