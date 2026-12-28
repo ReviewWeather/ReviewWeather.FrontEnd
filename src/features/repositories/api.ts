@@ -1,5 +1,5 @@
 import { api } from '../../api/client'
-import type { AddRepositoryRequest, PullRequest, Repository } from './types'
+import type { AddRepositoryRequest, PullRequest, Repository, SyncAllResult } from './types'
 
 /** One function per backend endpoint of RepositoryController. */
 export const repositoriesApi = {
@@ -24,4 +24,7 @@ export const repositoriesApi = {
    * The response body isn't used: useSyncRepository reloads the repository afterwards.
    */
   sync: (id: number) => api.post<unknown>(`/api/repositories/${id}`),
+
+  /** POST /api/repositories/sync: the same for every tracked repository. */
+  syncAll: () => api.post<SyncAllResult>('/api/repositories/sync'),
 }

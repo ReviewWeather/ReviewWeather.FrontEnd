@@ -31,6 +31,12 @@ export interface PullRequest {
   closedAt: string | null
 }
 
+/** ReviewWeather.Application.Results.SyncAllResult */
+export interface SyncAllResult {
+  succeeded: number
+  failed: number
+}
+
 /** ReviewWeather.Application.Requests.AddRepositoryRequest */
 export interface AddRepositoryRequest {
   owner: string

@@ -1,7 +1,7 @@
 import { Card } from '../../../components/ui/Card'
 import { PageHeader } from '../../../components/ui/PageHeader'
 import { AddRepositoryForm } from '../components/AddRepositoryForm'
-import { RepositoryList } from '../components/RepositoryList'
+import { TrackedRepositories } from '../components/TrackedRepositories'
 import styles from './RepositoriesPage.module.css'
 
 export function RepositoriesPage() {
@@ -16,12 +16,7 @@ export function RepositoriesPage() {
         <AddRepositoryForm />
       </Card>
 
-      <section className={styles.section} aria-labelledby="tracked-heading">
-        <h2 id="tracked-heading" className={styles.sectionTitle}>
-          Tracked repositories
-        </h2>
-        <RepositoryList />
-      </section>
+      <TrackedRepositories />
     </div>
   )
 }
